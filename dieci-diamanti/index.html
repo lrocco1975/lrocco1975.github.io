@@ -51,6 +51,23 @@ globalThis.Diamonds=(()=>{
 'use strict';
 globalThis.I18n=(()=>{
  const en={
+  'in ordine':'in order','In ordine':'In Order','In ordine — numeri e operazioni':'In Order — numbers and operations',
+  'Calcola. Confronta. Ordina.':'Calculate. Compare. Order.','Numeri · Calcolo · Attenzione':'Numbers · Calculation · Attention',
+  'Ogni valore.':'Every value.','Al suo posto.':'In its place.',
+  'Tocca le caselle nell’ordine richiesto. Per le operazioni conta il risultato. Ogni scelta corretta scompare; il primo errore termina la partita.':'Tap the squares in the requested order. For calculations, use the result. Each correct choice disappears; the first mistake ends the game.',
+  'Ordine':'Order','Crescente · dal più piccolo':'Ascending · smallest first','Decrescente · dal più grande':'Descending · largest first',
+  '20 numeri e 5 operazioni':'20 numbers and 5 calculations','Numeri positivi e negativi, con valori sempre diversi.':'Positive and negative numbers, all with distinct values.',
+  'Prima calcola, poi confronta':'Calculate first, then compare','Addizioni, sottrazioni, moltiplicazioni e divisioni esatte.':'Addition, subtraction, multiplication and exact division.',
+  'Svuota la griglia':'Clear the grid','Tocca tutte e 25 le caselle nell’ordine giusto per vincere.':'Tap all 25 squares in the right order to win.',
+  'Le caselle scompaiono senza spostare le altre. Il tempo parte quando premi «Inizia a giocare».':'Squares disappear without moving the others. The timer starts when you press “Start playing”.',
+  'Pronto a mettere ordine?':'Ready to put things in order?','Scegli l’ordine e premi «Inizia a giocare» per scoprire la griglia.':'Choose an order and press “Start playing” to reveal the grid.',
+  'Un calcolo alla volta. Un posto per ogni valore.':'One calculation at a time. A place for every value.',
+  'Nuova partita':'New game','Casella {number}: {expression}':'Square {number}: {expression}','Casella {number}':'Square {number}',
+  '25 valori diversi. Una sola sequenza corretta.':'25 distinct values. One correct sequence.',
+  'Perfetto! Hai ordinato tutte e 25 le caselle.':'Perfect! You ordered all 25 squares.',
+  'Hai perso! Questa casella non era la prossima.':'You lost! That square was not next.',
+  'Tocca il valore più piccolo tra quelli rimasti.':'Tap the smallest remaining value.','Tocca il valore più grande tra quelli rimasti.':'Tap the largest remaining value.',
+  'Ultimo valore: {value}':'Last value: {value}','Hai perso!':'You lost!','Caselle ordinate: {count} su 25':'Squares ordered: {count} out of 25',
   'otto cifre':'eight digits','Otto cifre':'Eight Digits','Otto cifre — memoria e numeri':'Eight Digits — memory and numbers',
   'Un numero, tre prospettive':'One number, three perspectives','Memoria · Numeri · Attenzione':'Memory · Numbers · Attention','Otto cifre.':'Eight digits.','Tre sfide.':'Three challenges.',
   'Memorizza il numero. Premi «Prosegui» per nasconderlo, poi rispondi alle tre domande usando il tastierino.':'Memorize the number. Press “Continue” to hide it, then answer the three questions using the keypad.',
@@ -196,7 +213,7 @@ globalThis.RoundResults=(()=>{
  }
  function render(){
   if(!current)return;const c=current;
-  $('result-symbol').textContent=c.won?'✓':'↻';$('result-title').textContent=t(c.won?'Hai vinto!':'Mi spiace! Ritenta');$('result-time').textContent=t('Il tuo tempo: {time}',{time:formatTime(c.duration_ms)});
+  $('result-symbol').textContent=c.won?'✓':'↻';$('result-title').textContent=t(c.won?'Hai vinto!':c.lostTitle);$('result-time').textContent=t('Il tuo tempo: {time}',{time:formatTime(c.duration_ms)});
   summary.hidden=!c.summary;summary.textContent=c.summary?c.summary():'';
   $('result-ranking-title').textContent=t('I 10 migliori tempi')+(c.game==='passo-mentale'?' · '+t({'1':'Semplici · 1 passo','2':'A gomito · fino a 2 passi','3':'Composte · fino a 3 passi'}[c.variant]):'');
   $('result-rank-label').textContent=t('Posizione');$('result-name-label').textContent=t('Giocatore');$('result-duration-label').textContent=t('Tempo');
@@ -218,8 +235,8 @@ globalThis.RoundResults=(()=>{
  $('result-next').addEventListener('click',close);dialog.addEventListener('cancel',event=>{event.preventDefault();close();});$('result-reload').addEventListener('click',()=>load());
  $('result-name-form').addEventListener('submit',event=>{event.preventDefault();load($('result-name').value.trim());});
  I18n.subscribe(render);
- function show({game,variant='standard',won,durationMs,onNext,summary=null,nextLabel=null}){
-  if(dialog.open)dialog.close();current={id:crypto.randomUUID(),game,variant:String(variant),won,duration_ms:Math.max(1,Math.round(durationMs)),onNext,summary,nextLabel,name:'',entries:[],rank:null,loading:false,error:false,savedName:false};$('result-name').value='';render();dialog.showModal();$('result-next').focus({preventScroll:true});void load();
+ function show({game,variant='standard',won,durationMs,onNext,summary=null,nextLabel=null,lostTitle='Mi spiace! Ritenta'}){
+  if(dialog.open)dialog.close();current={id:crypto.randomUUID(),game,variant:String(variant),won,duration_ms:Math.max(1,Math.round(durationMs)),onNext,summary,nextLabel,lostTitle,name:'',entries:[],rank:null,loading:false,error:false,savedName:false};$('result-name').value='';render();dialog.showModal();$('result-next').focus({preventScroll:true});void load();
  }
  return {Clock,formatTime,show};
 })();
